@@ -300,8 +300,8 @@ Pesan :
     context.user_data.clear()
     cancel_flag.discard(query.from_user.id)
 
-
-app = ApplicationBuilder().token("8747893603:AAErGjDLwqKvuW5oLlptWaq-ei8kboPt2dE").build()
+import os
+app = ApplicationBuilder().token(os.getenv("TOKEN")).build()
 
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CallbackQueryHandler(button))
